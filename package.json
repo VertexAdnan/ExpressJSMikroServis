@@ -1,0 +1,31 @@
+{
+  "name": "microservice-backend",
+  "version": "1.0.0",
+  "description": "Mikroservis tabanlı Node.js backend projesi",
+  "main": "index.js",
+  "scripts": {
+    "start": "node gateway/server.js",
+    "dev:gateway": "nodemon gateway/server.js",
+    "dev:user": "nodemon services/user-service/server.js",
+    "dev:product": "nodemon services/product-service/server.js",
+    "dev:all": "concurrently \"npm run dev:gateway\" \"npm run dev:user\" \"npm run dev:product\""
+  },
+  "keywords": ["microservices", "nodejs", "express"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "@prisma/client": "^5.7.1",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "express-validator": "^7.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "concurrently": "^8.2.2",
+    "prisma": "^5.7.1"
+  }
+}

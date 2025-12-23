@@ -1,0 +1,98 @@
+# Test API Endpoints
+
+## 1. User Registration
+POST http://localhost:3000/api/users/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "test123456"
+}
+
+###
+
+## 2. User Login
+POST http://localhost:3000/api/users/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "test123456"
+}
+
+###
+
+## 3. Get User Profile (Auth required)
+GET http://localhost:3000/api/users/profile
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+## 4. Get All Users (Auth required)
+GET http://localhost:3000/api/users
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+## 5. Create Product (Auth required)
+POST http://localhost:3000/api/products
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "name": "Test Product",
+  "description": "This is a test product",
+  "price": 99.99,
+  "category": "Electronics",
+  "stock": 50,
+  "imageUrl": "https://example.com/image.jpg"
+}
+
+###
+
+## 6. Get All Products
+GET http://localhost:3000/api/products
+
+###
+
+## 7. Get Products with Filters
+GET http://localhost:3000/api/products?category=Electronics&minPrice=50&maxPrice=200
+
+###
+
+## 8. Get Single Product
+GET http://localhost:3000/api/products/PRODUCT_ID_HERE
+
+###
+
+## 9. Update Product (Auth required)
+PUT http://localhost:3000/api/products/PRODUCT_ID_HERE
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "price": 89.99,
+  "stock": 75
+}
+
+###
+
+## 10. Delete Product (Auth required)
+DELETE http://localhost:3000/api/products/PRODUCT_ID_HERE
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+## 11. Gateway Health Check
+GET http://localhost:3000/health
+
+###
+
+## 12. User Service Health Check
+GET http://localhost:3001/health
+
+###
+
+## 13. Product Service Health Check
+GET http://localhost:3002/health
